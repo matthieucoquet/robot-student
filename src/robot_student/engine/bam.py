@@ -107,10 +107,10 @@ class Bam:
         """
         solver = self._entity.solver
         bias_force = qd_to_torch(solver.dyn_state.dofs.qf_bias, transpose=True)
-        constraint_force = qd_to_torch(solver.dyn_state.dofs.qf_constraint, transpose=True)
         global_dofs_indices = self._global_dofs_indices
 
         constraint_solver = solver.constraint_solver
+        constraint_force = qd_to_torch(constraint_solver.qfrc_constraint, transpose=True)
         frictionloss = qd_to_torch(solver.dyn_info.dofs.frictionloss, transpose=True)
         has_frictionloss = frictionloss > gs.EPS
         friction_rank = torch.cumsum(has_frictionloss, dim=-1) - 1
