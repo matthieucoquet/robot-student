@@ -46,6 +46,7 @@ general-motion-retargeting = { path = "external/GMR", editable = true }
 [tool.ruff]
 line-length = 140
 src = ["src", "tests", "experiment"]
+extend-exclude = ["experiment/microduck/environment/mjcf/microduck"]
 
 [tool.ruff.lint]
 select = [
